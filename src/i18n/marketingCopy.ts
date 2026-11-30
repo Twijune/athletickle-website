@@ -21,6 +21,7 @@ const en = {
   founderTitle: "Over 20 years in parkour. A plan more people can access.",
   founder: "Mika is an exercise physiologist (MSc), parkour athlete since 2005 and coach since 2006. He co-founded Athletica, whose coaching has reached thousands of people, from everyday gym-goers to Olympic-level athletes and NHL players. Athletickle brings that programming experience into a more accessible training plan.",
   about: "Meet Mika · English",
+  navFounder: "The founder",
   featuresTitle: 'Know what comes next.',
   features: [
     ['A roadmap before your first rep', 'Choose three or six four-week blocks. See the sequence up front; later blocks take shape as they unlock.'],
@@ -67,7 +68,7 @@ const fr: Copy = {
   pkTags: ['Fréquence de parkour', 'Force + puissance', 'Blocs axés sur le saut'], strTags: ['Masse musculaire ou force', 'Option deux séances', 'Repères de progression'],
   founderLabel: "MIKA / FONDATEUR D’ATHLETICKLE", founderTitle: "Plus de 20 ans de parkour. Un plan plus accessible.",
   founder: "Mika est physiologiste de l’exercice, titulaire d’un master (MSc), pratiquant de parkour depuis 2005 et coach depuis 2006. Il a cofondé Athletica, qui a accompagné des milliers de personnes, des pratiquants de salle aux athlètes de niveau olympique et aux joueurs de NHL. Athletickle rend cette expérience de programmation plus accessible.",
-  about: "Rencontrer Mika · anglais", featuresTitle: 'Savoir ce qui vient ensuite.',
+  about: "Rencontrer Mika · anglais", navFounder: "Fondateur (EN)", featuresTitle: 'Savoir ce qui vient ensuite.',
   features: [
     ['Un cap dès le départ', 'Choisissez trois ou six blocs de quatre semaines. La séquence est visible immédiatement ; les blocs suivants sont détaillés à leur déblocage.'],
     ['Vérifiez vos exercices', 'Remplacez les mouvements éligibles par des équivalents avant d’enregistrer. Séries, répétitions, effort et repos restent prescrits.'],
@@ -94,7 +95,7 @@ const de: Copy = {
   join: 'Zur Community', joinNote: 'Auf Discord · lerne den Gründer kennen, stelle Fragen und verfolge App-Neuigkeiten.', choose: 'Edition auswählen', editionsTitle: 'Zwei Apps. Dein Training.',
   pk: 'Ergänzendes Kraft- und Schnellkrafttraining, abgestimmt auf dein Parkourtraining.', str: 'Strukturiertes Training für Kraft und Muskelmasse, mit einer Zwei-Tage-Option für volle Wochen.', explore: 'App entdecken', english: 'Produktseiten auf Englisch',
   pkTags: ['Parkour-Häufigkeit', 'Kraft + Explosivität', 'Sprungbetonte Blöcke'], strTags: ['Fokus auf Muskelmasse oder Kraft', 'Zwei-Tage-Option', 'Progressionshinweise aus Logs'],
-  founderLabel: "MIKA / GRÜNDER VON ATHLETICKLE", founderTitle: "Über 20 Jahre Parkour. Ein Plan für mehr Menschen.", founder: "Mika ist Sportphysiologe (MSc), seit 2005 Parkour-Athlet und seit 2006 Coach. Er hat Athletica mitgegründet, dessen Coaching Tausende Menschen erreicht hat – von Freizeitsportlern bis zu Athleten auf olympischem Niveau und NHL-Spielern. Athletickle macht diese Erfahrung in der Trainingsplanung zugänglicher.", about: "Mika kennenlernen · Englisch", featuresTitle: 'Wissen, was als Nächstes kommt.',
+  founderLabel: "MIKA / GRÜNDER VON ATHLETICKLE", founderTitle: "Über 20 Jahre Parkour. Ein Plan für mehr Menschen.", founder: "Mika ist Sportphysiologe (MSc), seit 2005 Parkour-Athlet und seit 2006 Coach. Er hat Athletica mitgegründet, dessen Coaching Tausende Menschen erreicht hat – von Freizeitsportlern bis zu Athleten auf olympischem Niveau und NHL-Spielern. Athletickle macht diese Erfahrung in der Trainingsplanung zugänglicher.", about: "Mika kennenlernen · Englisch", navFounder: "Gründer (EN)", featuresTitle: 'Wissen, was als Nächstes kommt.',
   features: [
     ['Die Richtung vor der ersten Wiederholung', 'Wähle drei oder sechs Vier-Wochen-Blöcke. Du siehst die Abfolge sofort; spätere Blöcke werden beim Freischalten ausgearbeitet.'],
     ['Übungen vorher prüfen', 'Tausche geeignete Übungen vor dem Speichern gegen Alternativen. Sätze, Wiederholungen, Intensität und Pausen bleiben vorgegeben.'],
@@ -118,7 +119,7 @@ const es: Copy = {
   intro: 'Fuerza y potencia para el parkour. Fuerza y masa muscular para el gimnasio. Elige tu edición y descubre el rumbo de tus próximas 12 o 24 semanas.', join: 'Únete a la comunidad', joinNote: 'En Discord · conoce al fundador, pregunta y sigue las novedades de las apps.', choose: 'Elige tu edición', editionsTitle: 'Dos apps. Tu entrenamiento.',
   pk: 'Fuerza y potencia complementarias, construidas en torno a tu entrenamiento de parkour.', str: 'Entrenamiento estructurado para fuerza y masa muscular, con una opción de dos días para semanas ocupadas.', explore: 'Explora la app', english: 'Páginas de producto en inglés',
   pkTags: ['Frecuencia de parkour', 'Fuerza + potencia', 'Bloques centrados en saltos'], strTags: ['Masa muscular o fuerza', 'Opción de dos días', 'Indicaciones según el registro'],
-  founderLabel: "MIKA / FUNDADOR DE ATHLETICKLE", founderTitle: "Más de 20 años de parkour. Un plan más accesible.", founder: "Mika es fisiólogo del ejercicio con un máster (MSc), atleta de parkour desde 2005 y entrenador desde 2006. Cofundó Athletica, cuyo trabajo ha llegado a miles de personas, desde usuarios de gimnasio hasta atletas de nivel olímpico y jugadores de la NHL. Athletickle hace más accesible esa experiencia de programación.", about: "Conoce a Mika · inglés", featuresTitle: 'Saber qué viene después.',
+  founderLabel: "MIKA / FUNDADOR DE ATHLETICKLE", founderTitle: "Más de 20 años de parkour. Un plan más accesible.", founder: "Mika es fisiólogo del ejercicio con un máster (MSc), atleta de parkour desde 2005 y entrenador desde 2006. Cofundó Athletica, cuyo trabajo ha llegado a miles de personas, desde usuarios de gimnasio hasta atletas de nivel olímpico y jugadores de la NHL. Athletickle hace más accesible esa experiencia de programación.", about: "Conoce a Mika · inglés", navFounder: "Fundador (EN)", featuresTitle: 'Saber qué viene después.',
   features: [
     ['Un rumbo antes de empezar', 'Elige tres o seis bloques de cuatro semanas. Ves la secuencia desde el principio; los bloques siguientes se detallan al desbloquearlos.'],
     ['Revisa tus ejercicios', 'Cambia movimientos compatibles por equivalentes antes de guardar. Se mantienen las series, repeticiones, esfuerzo y descanso prescritos.'],
