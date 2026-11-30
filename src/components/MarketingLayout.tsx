@@ -14,7 +14,7 @@ export default function MarketingLayout({ children, localized = false }: { child
   const navItems = [
     { label: 'Parkour', href: '/parkour' },
     { label: 'Strength', href: '/strength' },
-    { label: localized ? c.about : 'The founder', href: '/about' },
+    { label: c.navFounder, href: '/about' },
     { label: t('nav.blog'), href: blogPath(locale) },
   ]
   return <div className="marketing-site" lang={localized ? locale : 'en'}>
@@ -26,6 +26,6 @@ export default function MarketingLayout({ children, localized = false }: { child
       <div className="header-actions">{localized && <LanguageSwitcher />}<MobileMenu navItems={navItems} /></div>
     </header>
     <main id="main">{children}</main>
-    <footer className="marketing-footer"><Link className="brand" to="/">ATHLETICKLE © 2026</Link><nav aria-label="Footer"><Link to="/about">{localized ? c.about : 'The founder'}</Link><Link to="/privacy">{t('footer.privacy')}</Link><Link to="/terms">{t('footer.terms')}</Link><Link to="/contact">{t('footer.contact')}</Link><a href={DISCORD_URL}>Discord ↗</a></nav></footer>
+    <footer className="marketing-footer"><Link className="brand" to="/">ATHLETICKLE © 2026</Link><nav aria-label="Footer"><Link to="/about">{c.navFounder}</Link><Link to="/privacy">{t('footer.privacy')}</Link><Link to="/terms">{t('footer.terms')}</Link><Link to="/contact">{t('footer.contact')}</Link><a href={DISCORD_URL}>Discord ↗</a></nav></footer>
   </div>
 }
