@@ -158,6 +158,7 @@ body {
 .faq-list details p { max-width: 800px; margin: 20px 0 0; }
 .beta-cta { text-align: center; background: #171711; border-top: 1px solid #d1622a50; }
 .beta-cta h2, .beta-cta .lead { margin-left: auto; margin-right: auto; max-width: 760px; }
+.beta-cta .button-row { justify-content: center; }
 .marketing-footer { max-width: 1320px; margin: auto; padding: 40px 5%; display: flex; justify-content: space-between; gap: 30px; align-items: center; }
 .marketing-footer nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: .78rem; }
 .about-page { max-width: 1000px; }
