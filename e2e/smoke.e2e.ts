@@ -43,6 +43,16 @@ test('a trailing slash redirects to the slash-free URL', async ({ page }) => {
   expect(new URL(page.url()).pathname).toBe('/about')
 })
 
+// The address is kept out of the static HTML (check-marketing.mjs) and
+// written in after hydration, so visitors still get a working link.
+for (const path of ['/contact', '/terms', '/fi/privacy']) {
+  test(`${path} shows the contact email once hydrated`, async ({ page }) => {
+    await page.goto(path)
+    const email = page.getByRole('link', { name: 'info@athletickle.com' }).first()
+    await expect(email).toHaveAttribute('href', 'mailto:info@athletickle.com')
+  })
+}
+
 test.describe('language switcher', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop header; the mobile menu has its own buttons')
 

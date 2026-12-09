@@ -1,14 +1,17 @@
-// Run after the production build: node scripts/check-marketing.mjs
+// Run after the production build: bun scripts/check-marketing.mjs
+// (Bun, because it imports the site's own TypeScript data modules)
 import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { CONTACT_EMAIL } from '../src/data/company.ts'
+import { DISCORD_URL } from '../src/data/marketing.ts'
 const root = resolve(import.meta.dirname, '..')
 const sitemap = await readFile(resolve(root, 'dist/sitemap.xml'), 'utf8')
 const pages = ['', 'parkour', 'strength', 'about']
 for (const path of pages) {
   const html = await readFile(resolve(root, 'dist', path, 'index.html'), 'utf8')
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${path}: one H1`)
-  assert.match(html, /href="https:\/\/discord.gg\/PrXwF4QSuf"/, `${path}: Discord CTA`)
+  assert.ok(html.includes(`href="${DISCORD_URL}"`), `${path}: Discord CTA`)
   assert.match(html, /rel="canonical"/, `${path}: canonical`)
   assert.match(html, /property="og:image" content="[^\"]+\/social\//, `${path}: dedicated preview`)
   assert.ok(sitemap.includes(`/${path}</loc>`), `${path}: sitemap entry`)
@@ -33,10 +36,12 @@ for (const [path, lang] of [['terms', 'en'], ['privacy', 'en'], ['fi/terms', 'fi
   assert.ok(html.includes(`hreflang="en" href="https://athletickle.com/${id}"`), `${path}: hreflang en`)
   assert.ok(html.includes(`hreflang="fi" href="https://athletickle.com/fi/${id}"`), `${path}: hreflang fi`)
   assert.ok(sitemap.includes(`/${path}</loc>`), `${path}: sitemap entry`)
-  assert.doesNotMatch(html, /info@athletickle\.com/, `${path}: email stays out of the static HTML`)
+  assert.ok(!html.includes(CONTACT_EMAIL), `${path}: email stays out of the static HTML`)
   assert.doesNotMatch(html, /English version governs|englanninkielinen versio/i, `${path}: no "English governs"`)
   assert.match(html, lang === 'fi' ? /edullisempaa tulkintaa/ : /more favourable to you applies/, `${path}: language clause`)
 }
+const contact = await readFile(resolve(root, 'dist/contact/index.html'), 'utf8')
+assert.ok(!contact.includes(CONTACT_EMAIL), 'contact: email stays out of the static HTML')
 for (const [path, union] of [['terms', /parkour, climbing, snowboarding and surfing/], ['fi/terms', /ballistinen hyppyharjoittelu/]]) {
   const html = await readFile(resolve(root, 'dist', path, 'index.html'), 'utf8')
   assert.match(html, union, `${path}: §4 covers both editions`)

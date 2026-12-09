@@ -25,4 +25,18 @@ export default defineConfig([
     files: ['src/entry-server.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
+  {
+    // One Discord invite for the site; copies drift when it is rotated
+    files: ['**/*.{ts,tsx,js,mjs}'],
+    ignores: ['src/data/marketing.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...['Literal[value=/discord\\.gg/]', 'Literal[regex.pattern=/discord\\.gg/]', 'TemplateElement[value.raw=/discord\\.gg/]'].map((selector) => ({
+          selector,
+          message: 'Import DISCORD_URL from src/data/marketing.ts instead of repeating the invite URL.',
+        })),
+      ],
+    },
+  },
 ])

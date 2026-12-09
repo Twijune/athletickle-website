@@ -1,26 +1,12 @@
-import { COMPANY, COMPANY_COUNTRY, EMAIL_USER, EMAIL_DOMAIN } from '../data/company'
-import { useEffect, useRef } from 'react'
+import { COMPANY, COMPANY_COUNTRY } from '../data/company'
 import BlogLayout from '../components/BlogLayout'
+import ObfuscatedEmail from '../components/ObfuscatedEmail'
+import { DISCORD_URL } from '../data/marketing'
 import { contactMeta } from '../seo/meta'
 import { useHead } from '../seo/useHead'
 
-const DISCORD_URL = 'https://discord.gg/PrXwF4QSuf'
-
-// Email is assembled at runtime so it never appears as plaintext in the
-// prerendered/static HTML that scrapers read. Parts kept separate on purpose.
-
 export default function Contact() {
   useHead(contactMeta())
-  // The address is written into the DOM only after mount, so the prerendered/
-  // static HTML that scrapers read shows just the "Loading…" placeholder.
-  const emailRef = useRef<HTMLAnchorElement>(null)
-  useEffect(() => {
-    const el = emailRef.current
-    if (!el) return
-    const addr = `${EMAIL_USER}@${EMAIL_DOMAIN}`
-    el.href = `mailto:${addr}`
-    el.textContent = addr
-  }, [])
 
   return (
     <BlogLayout>
@@ -61,13 +47,10 @@ export default function Contact() {
             <p className="text-sm font-['Space_Mono'] text-white/50 leading-relaxed mb-6">
               For formal, legal, or press enquiries.
             </p>
-            <a
-              ref={emailRef}
-              href="/contact"
+            <ObfuscatedEmail
+              placeholder="Loading email…"
               className="text-[#D1622A] font-['Space_Mono'] underline underline-offset-4 hover:text-[#E07B45] transition-colors break-all"
-            >
-              Loading email&hellip;
-            </a>
+            />
           </div>
         </div>
       </article>
