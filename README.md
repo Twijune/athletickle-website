@@ -8,14 +8,17 @@ Install dependencies using the existing `bun.lock`, then run `bun run dev`.
 
 - `bun run build`: type-check, client build, server build and prerendering.
 - `bun run lint`: ESLint.
-- `node scripts/check-marketing.mjs`: check built landing pages, CTAs, metadata, sitemap and social images.
+- `bun run check:dist`: check the built pages, CTAs, metadata, sitemap, social images and response headers.
+- `bun run check`: lint, build, routing and `check:dist` in one go. CI runs this on every pull request and push to `main`; run it before opening a PR.
 - `bun run preview`: inspect the production build locally.
 
 The build requires Bun for `scripts/prerender.ts`. That script can also run directly with a Node version supporting TypeScript stripping (tested with Node 26), after the client and SSR builds.
 
 ## Statichost deployment
 
-[`statichost.yml`](statichost.yml) defines the production build: Node 24, Bun 1.3.14, dependencies from `bun.lock`, and output in `dist`. Statichost reads this configuration from the repository instead of relying on the dashboard's build command.
+[`statichost.yml`](statichost.yml) defines the production build: Node 24, Bun 1.3.14, dependencies from `bun.lock`, and output in `dist`. Statichost reads this configuration from the repository instead of relying on the dashboard's build command. The build ends with `bun run check:dist`, so a page that fails the checks is not deployed.
+
+Response headers come from [`public/_headers`](public/_headers), which Statichost reads from `dist/_headers`; it sends `X-Robots-Tag: noindex` on `/exercises/*`. Statichost ignores `vercel.json`.
 
 After prerendering, [`scripts/generate-statichost-routing.mjs`](scripts/generate-statichost-routing.mjs) generates `dist/_redirects` from the built pages. It preserves slash-free URLs with forced 308 redirects and 200 rewrites, including nested translated blog routes. Unknown URLs still use `404.html` with a 404 status. The current trailing-slash redirects drop query strings on Statichost.
 

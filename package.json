@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && bun scripts/prerender.ts",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "routing": "node scripts/generate-statichost-routing.mjs",
+    "check:dist": "node scripts/check-marketing.mjs",
+    "check": "bun run lint && bun run build && bun run routing && bun run check:dist"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

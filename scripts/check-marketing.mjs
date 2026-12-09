@@ -44,10 +44,14 @@ for (const [path, union] of [['terms', /parkour, climbing, snowboarding and surf
 }
 const strength = await readFile(resolve(root, 'dist/strength/index.html'), 'utf8')
 const parkour = await readFile(resolve(root, 'dist/parkour/index.html'), 'utf8')
-assert.match(strength, /two full-body sessions/i)
-assert.match(parkour, /currently only in Athletickle Strength/)
-assert.match(strength, /21-day/)
-assert.match(parkour, /21-day/)
+// Product facts the edition pages must keep stating (copy: src/data/marketing.ts).
+// If a rewording is intentional, update the pattern here in the same PR.
+const fact = (html, pattern, page, why) =>
+  assert.match(html, pattern, `${page}: must still say ${pattern} (${why}). Reworded on purpose? Update scripts/check-marketing.mjs.`)
+fact(strength, /two full-body sessions/i, 'strength', 'the two-day option')
+fact(parkour, /currently only in Athletickle Strength/, 'parkour', 'load cues are a Strength-only feature')
+fact(strength, /21-day/, 'strength', 'the pacing gate before the next block')
+fact(parkour, /21-day/, 'parkour', 'the pacing gate before the next block')
 // Exercise demo pages are unlisted: every one is prerendered with its clip,
 // carries noindex and no canonical, stays out of the sitemap, and nothing
 // lists them. The browser bundle must not ship the full list.
@@ -71,10 +75,18 @@ for (const file of await readdir(resolve(root, 'dist/assets'))) {
   const js = await readFile(resolve(root, 'dist/assets', file), 'utf8')
   assert.ok(!js.includes('b-cdn.net/'), `${file}: ships clip URLs (the exercise list leaked into the bundle)`)
 }
-const vercel = JSON.parse(await readFile(resolve(root, 'vercel.json'), 'utf8'))
+// Statichost serves headers from dist/_headers (copied from public/_headers):
+// a path line, then its headers indented beneath it.
+const headerRules = new Map()
+let headerPath = null
+for (const line of (await readFile(resolve(root, 'dist/_headers'), 'utf8')).split('\n')) {
+  if (!line.trim()) continue
+  if (/^\s/.test(line)) headerRules.get(headerPath)?.push(line.trim())
+  else headerRules.set((headerPath = line.trim()), [])
+}
 assert.ok(
-  vercel.headers.some((rule) => rule.source === '/exercises/(.*)' && rule.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex')),
-  'X-Robots-Tag noindex header on /exercises/',
+  headerRules.get('/exercises/*')?.includes('X-Robots-Tag: noindex'),
+  'dist/_headers: /exercises/* must send "X-Robots-Tag: noindex" (Statichost ignores vercel.json)',
 )
 
 console.log(`Marketing smoke checks passed: 4 routes, metadata, sitemap, CTAs, images, edition boundaries; ${exercises.length} unlisted exercise pages.`)
