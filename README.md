@@ -12,6 +12,7 @@ Install dependencies using the existing `bun.lock`, then run `bun run dev`.
 - `bun run check:dist`: check the built pages, CTAs, metadata, sitemap, social images and response headers.
 - `bun run check`: lint, tests, build, routing and `check:dist` in one go. CI runs this on every pull request and push to `main`; run it before opening a PR.
 - `bun run e2e`: browser smoke tests in `e2e/` (Playwright, desktop and mobile Chromium) against the built `dist`, served with Statichost's routing by `e2e/serve-dist.ts`. Run after `bun run check`; the first time, install the browser with `bunx playwright install chromium`. Any console error or hydration mismatch fails a test, and requests to other hosts (analytics, video CDN) get empty responses. CI uploads the report and full-page screenshots as the `playwright-report` artifact.
+- `bun run verify`: `check` then `e2e`, the same steps as CI. Run it before calling a change done (see [CLAUDE.md](CLAUDE.md)).
 - `bun run preview`: inspect the production build locally.
 
 The build requires Bun for `scripts/prerender.ts`. That script can also run directly with a Node version supporting TypeScript stripping (tested with Node 26), after the client and SSR builds.
