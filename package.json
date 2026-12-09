@@ -11,6 +11,7 @@
     "routing": "bun scripts/generate-statichost-routing.ts",
     "check:dist": "node scripts/check-marketing.mjs",
     "test": "vitest run",
+    "e2e": "playwright test",
     "check": "bun run lint && bun run test && bun run build && bun run routing && bun run check:dist"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.10.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
