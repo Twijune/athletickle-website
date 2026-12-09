@@ -8,9 +8,10 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && bun scripts/prerender.ts",
     "lint": "eslint .",
     "preview": "vite preview",
-    "routing": "node scripts/generate-statichost-routing.mjs",
+    "routing": "bun scripts/generate-statichost-routing.ts",
     "check:dist": "node scripts/check-marketing.mjs",
-    "check": "bun run lint && bun run build && bun run routing && bun run check:dist"
+    "test": "vitest run",
+    "check": "bun run lint && bun run test && bun run build && bun run routing && bun run check:dist"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -35,6 +36,7 @@
     "globals": "^17.8.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.70.0",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2"
   }
 }

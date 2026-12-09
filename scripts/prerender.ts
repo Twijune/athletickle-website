@@ -9,6 +9,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { fillTemplate, hoistResourceHints } from './prerender-html'
 
 type SsrModule = typeof import('../src/entry-server')
 
@@ -38,27 +39,12 @@ function outFile(routePath: string): string {
 const routes = getStaticRoutes()
 
 for (const route of routes) {
-  // React 19's renderToString emits resource-hint <link> tags inline at the
-  // start of the markup; hydration then fails (#418) on the unexpected node.
-  // Hoist them into <head>, where they belong anyway.
-  const hints: string[] = []
-  const appHtml = render(route.path, route.locale).replace(/<link\b[^>]*\/?>/g, (tag) => {
-    hints.push(tag)
-    return ''
-  })
+  const { html: appHtml, hints } = hoistResourceHints(render(route.path, route.locale))
   // 404.html is served by static hosts for ANY unknown URL; the data-fallback
   // attribute tells main.tsx to client-render instead of hydrating a shell
   // whose locale may not match the requested URL.
   const rootAttrs = route.path === '/404' ? ' data-fallback="404"' : ''
-  // function replacers: rendered HTML may contain $-sequences ($&, $', $`)
-  // that String.replace would otherwise interpret as substitution patterns
-  const html = template
-    .replace(/<html lang="[^"]*"/, `<html lang="${route.htmlLang}"`)
-    // page-specific title/description come from the injected head
-    .replace(/[ \t]*<title>[\s\S]*?<\/title>\s*?\n/, '')
-    .replace(/[ \t]*<meta name="description"[^>]*>\s*?\n/, '')
-    .replace('<!--app-head-->', () => [route.head, ...hints].join('\n    '))
-    .replace('<div id="root"></div>', () => `<div id="root"${rootAttrs}>${appHtml}</div>`)
+  const html = fillTemplate(template, { htmlLang: route.htmlLang, head: route.head, hints, appHtml, rootAttrs })
   const file = outFile(route.path)
   await mkdir(path.dirname(file), { recursive: true })
   await writeFile(file, html, 'utf8')

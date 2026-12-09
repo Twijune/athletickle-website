@@ -8,8 +8,9 @@ Install dependencies using the existing `bun.lock`, then run `bun run dev`.
 
 - `bun run build`: type-check, client build, server build and prerendering.
 - `bun run lint`: ESLint.
+- `bun run test`: unit tests in `tests/` (Vitest): routes, blog paths, prerender HTML and Statichost routing rules.
 - `bun run check:dist`: check the built pages, CTAs, metadata, sitemap, social images and response headers.
-- `bun run check`: lint, build, routing and `check:dist` in one go. CI runs this on every pull request and push to `main`; run it before opening a PR.
+- `bun run check`: lint, tests, build, routing and `check:dist` in one go. CI runs this on every pull request and push to `main`; run it before opening a PR.
 - `bun run preview`: inspect the production build locally.
 
 The build requires Bun for `scripts/prerender.ts`. That script can also run directly with a Node version supporting TypeScript stripping (tested with Node 26), after the client and SSR builds.
@@ -20,7 +21,7 @@ The build requires Bun for `scripts/prerender.ts`. That script can also run dire
 
 Response headers come from [`public/_headers`](public/_headers), which Statichost reads from `dist/_headers`; it sends `X-Robots-Tag: noindex` on `/exercises/*`. Statichost ignores `vercel.json`.
 
-After prerendering, [`scripts/generate-statichost-routing.mjs`](scripts/generate-statichost-routing.mjs) generates `dist/_redirects` from the built pages. It preserves slash-free URLs with forced 308 redirects and 200 rewrites, including nested translated blog routes. Unknown URLs still use `404.html` with a 404 status. The current trailing-slash redirects drop query strings on Statichost.
+After prerendering, [`scripts/generate-statichost-routing.ts`](scripts/generate-statichost-routing.ts) generates `dist/_redirects` from the built pages. It preserves slash-free URLs with forced 308 redirects and 200 rewrites, including nested translated blog routes. Unknown URLs still use `404.html` with a 404 status. The current trailing-slash redirects drop query strings on Statichost.
 
 Production remains indexable: this configuration does not add the test site's `X-Robots-Tag: noindex, nofollow` header. Custom domains are managed in Statichost's domain settings, separately from the build configuration.
 
@@ -34,7 +35,7 @@ Production remains indexable: this configuration does not add the test site's `X
   `company.ts` into `src/data/` (Terms §4 adds STR's risk text in `src/data/legal/site.ts`). Edit the apps, never the copies.
 - `/exercises/<slug>`: one unlisted demo page per filmed exercise (noindex, no sitemap entry, no index page, not linked from the site). Data comes from both apps' `exercises.json` through `node scripts/sync-exercises.ts` (or Bun); re-run it when either app's exercise list changes and commit `src/data/exercises.json`. Each page embeds only its own entry, so the full list never ships to the browser; `check-marketing.mjs` enforces all of this.
 
-Shared product facts and the Discord invitation live in `src/data/marketing.ts`. Homepage copy lives in `src/i18n/marketingCopy.ts`; shared navigation/blog labels remain in `src/i18n/translations.ts`. Add public routes to both App and the prerender route list so direct links, crawlers and the sitemap stay aligned.
+Shared product facts and the Discord invitation live in `src/data/marketing.ts`. Homepage copy lives in `src/i18n/marketingCopy.ts`; shared navigation/blog labels remain in `src/i18n/translations.ts`. Routes live in `src/routes.tsx`; each one also needs prerendered pages in `getStaticRoutes()` (`src/entry-server.tsx`) so direct links, crawlers and the sitemap stay aligned. `tests/routes.test.ts` fails if the two disagree.
 
 Generate social preview cards with `python3 scripts/social-cards.py` (Pillow and Liberation Sans required). They are deterministic typography, not AI-generated app screens.
 
