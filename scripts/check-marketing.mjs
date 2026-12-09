@@ -91,7 +91,7 @@ for (const line of (await readFile(resolve(root, 'dist/_headers'), 'utf8')).spli
 }
 assert.ok(
   headerRules.get('/exercises/*')?.includes('X-Robots-Tag: noindex'),
-  'dist/_headers: /exercises/* must send "X-Robots-Tag: noindex" (Statichost ignores vercel.json)',
+  'dist/_headers: /exercises/* must send "X-Robots-Tag: noindex"',
 )
 
 console.log(`Marketing smoke checks passed: 4 routes, metadata, sitemap, CTAs, images, edition boundaries; ${exercises.length} unlisted exercise pages.`)
