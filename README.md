@@ -20,7 +20,7 @@ The build requires Bun for `scripts/prerender.ts`. That script can also run dire
 
 [`statichost.yml`](statichost.yml) defines the production build: Node 24, Bun 1.3.14, dependencies from `bun.lock`, and output in `dist`. Statichost reads this configuration from the repository instead of relying on the dashboard's build command. The build ends with `bun run check:dist`, so a page that fails the checks is not deployed.
 
-Response headers come from [`public/_headers`](public/_headers), which Statichost reads from `dist/_headers`; it sends `X-Robots-Tag: noindex` on `/exercises/*`. Statichost ignores `vercel.json`.
+Response headers come from [`public/_headers`](public/_headers), which Statichost reads from `dist/_headers`; it sends `X-Robots-Tag: noindex` on `/exercises/*`.
 
 After prerendering, [`scripts/generate-statichost-routing.ts`](scripts/generate-statichost-routing.ts) generates `dist/_redirects` from the built pages. It preserves slash-free URLs with forced 308 redirects and 200 rewrites, including nested translated blog routes. Unknown URLs still use `404.html` with a 404 status. The current trailing-slash redirects drop query strings on Statichost.
 

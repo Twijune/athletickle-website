@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "routing": "bun scripts/generate-statichost-routing.ts",
-    "check:dist": "node scripts/check-marketing.mjs",
+    "check:dist": "bun scripts/check-marketing.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "bun run lint && bun run test && bun run build && bun run routing && bun run check:dist"
