@@ -22,7 +22,7 @@ export interface Alternate {
  */
 export function blogAlternates(slug?: string, locales: readonly Locale[] = LOCALES): Alternate[] {
   return [
-    ...locales.map((locale) => ({ hreflang: locale as string, path: blogPath(locale, slug) })),
+    ...locales.map((locale) => ({ hreflang: locale, path: blogPath(locale, slug) })),
     { hreflang: 'x-default', path: blogPath('en', slug) },
   ]
 }

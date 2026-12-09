@@ -18,6 +18,6 @@ export function useLocaleSwitch() {
     let target = swapLocaleInPath(location.pathname, next)
     const slug = blogSlugFromPath(location.pathname)
     if (slug && !getPost(next, slug)) target = blogPath(next)
-    if (target !== location.pathname) navigate(target)
+    if (target !== location.pathname) void navigate(target)
   }
 }
