@@ -1,5 +1,6 @@
 // One invitation for the public site. Creator-specific invites belong in the launch ledger.
 export const DISCORD_URL = 'https://discord.gg/PrXwF4QSuf'
+export const INSTAGRAM_URL = 'https://www.instagram.com/athletickleapp/'
 export const PARKOUR_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.athletickle.pk'
 export const STRENGTH_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.athletickle.str'
 export const FOUNDER_NAME = 'Mika'

@@ -5,7 +5,7 @@ import LanguageSwitcher from './LanguageSwitcher'
 import { useLanguage } from '../i18n/LanguageContext'
 import { marketingCopy } from '../i18n/marketingCopy'
 import { blogPath } from '../blog/paths'
-import { DISCORD_URL } from '../data/marketing'
+import { DISCORD_URL, INSTAGRAM_URL } from '../data/marketing'
 
 export default function MarketingLayout({ children, localized = false }: { children: ReactNode; localized?: boolean }) {
   const { locale, t } = useLanguage()
@@ -26,6 +26,6 @@ export default function MarketingLayout({ children, localized = false }: { child
       <div className="header-actions">{localized && <LanguageSwitcher />}<MobileMenu navItems={navItems} /></div>
     </header>
     <main id="main">{children}</main>
-    <footer className="marketing-footer"><Link className="brand" to="/">ATHLETICKLE © 2026</Link><nav aria-label="Footer"><Link to="/about">{localized ? c.about : 'The founder'}</Link><Link to="/privacy">{t('footer.privacy')}</Link><Link to="/terms">{t('footer.terms')}</Link><Link to="/contact">{t('footer.contact')}</Link><a href={DISCORD_URL}>Discord ↗</a></nav></footer>
+    <footer className="marketing-footer"><Link className="brand" to="/">ATHLETICKLE © 2026</Link><nav aria-label="Footer"><Link to="/about">{localized ? c.about : 'The founder'}</Link><Link to="/privacy">{t('footer.privacy')}</Link><Link to="/terms">{t('footer.terms')}</Link><Link to="/contact">{t('footer.contact')}</Link><a href={DISCORD_URL}>Discord ↗</a><a href={INSTAGRAM_URL}>Instagram ↗</a></nav></footer>
   </div>
 }

@@ -1,4 +1,4 @@
-import { editions, type Edition } from '../data/marketing'
+import { INSTAGRAM_URL, editions, type Edition } from '../data/marketing'
 import type { Locale } from '../i18n/translations'
 import { blogAlternates, blogPath, type Alternate } from '../blog/paths'
 import { getPostLocales, type Post } from '../blog/posts'
@@ -64,6 +64,7 @@ const ORGANIZATION_JSON_LD = {
     '@type': 'ImageObject',
     url: `${SITE_URL}/athletickle-favicon-256.png`,
   },
+  sameAs: [INSTAGRAM_URL],
 }
 
 export function landingMeta(): PageMeta {

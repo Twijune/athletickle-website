@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CONTACT_EMAIL } from '../src/data/company.ts'
-import { DISCORD_URL } from '../src/data/marketing.ts'
+import { DISCORD_URL, INSTAGRAM_URL } from '../src/data/marketing.ts'
 const root = resolve(import.meta.dirname, '..')
 const sitemap = await readFile(resolve(root, 'dist/sitemap.xml'), 'utf8')
 const pages = ['', 'parkour', 'strength', 'about']
@@ -12,6 +12,7 @@ for (const path of pages) {
   const html = await readFile(resolve(root, 'dist', path, 'index.html'), 'utf8')
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${path}: one H1`)
   assert.ok(html.includes(`href="${DISCORD_URL}"`), `${path}: Discord CTA`)
+  assert.ok(html.includes(`href="${INSTAGRAM_URL}"`), `${path}: Instagram link missing from the footer (src/components/MarketingLayout.tsx)`)
   assert.match(html, /rel="canonical"/, `${path}: canonical`)
   assert.match(html, /property="og:image" content="[^\"]+\/social\//, `${path}: dedicated preview`)
   assert.ok(sitemap.includes(`/${path}</loc>`), `${path}: sitemap entry`)
@@ -40,6 +41,16 @@ for (const [path, lang] of [['terms', 'en'], ['privacy', 'en'], ['fi/terms', 'fi
   assert.doesNotMatch(html, /English version governs|englanninkielinen versio/i, `${path}: no "English governs"`)
   assert.match(html, lang === 'fi' ? /edullisempaa tulkintaa/ : /more favourable to you applies/, `${path}: language clause`)
 }
+// Search engines read the Organization's social profiles from sameAs.
+const landing = await readFile(resolve(root, 'dist/index.html'), 'utf8')
+const organization = [...landing.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
+  .map(([, json]) => JSON.parse(json))
+  .find((entry) => entry['@type'] === 'Organization')
+assert.ok(organization, 'landing: Organization JSON-LD')
+assert.ok(
+  organization.sameAs?.includes(INSTAGRAM_URL),
+  'landing: Organization JSON-LD sameAs must list INSTAGRAM_URL (ORGANIZATION_JSON_LD in src/seo/meta.ts)',
+)
 const contact = await readFile(resolve(root, 'dist/contact/index.html'), 'utf8')
 assert.ok(!contact.includes(CONTACT_EMAIL), 'contact: email stays out of the static HTML')
 for (const [path, union] of [['terms', /parkour, climbing, snowboarding and surfing/], ['fi/terms', /ballistinen hyppyharjoittelu/]]) {
