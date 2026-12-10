@@ -31,16 +31,18 @@ export default defineConfig([
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
-    // One Discord invite for the site; copies drift when it is rotated
+    // One Discord invite and one Instagram URL for the site; copies drift when they change
     files: ['**/*.{ts,tsx,js,mjs}'],
     ignores: ['src/data/marketing.ts'],
     rules: {
       'no-restricted-syntax': [
         'error',
-        ...['Literal[value=/discord\\.gg/]', 'Literal[regex.pattern=/discord\\.gg/]', 'TemplateElement[value.raw=/discord\\.gg/]'].map((selector) => ({
-          selector,
-          message: 'Import DISCORD_URL from src/data/marketing.ts instead of repeating the invite URL.',
-        })),
+        ...[['discord\\.gg', 'DISCORD_URL'], ['instagram\\.com', 'INSTAGRAM_URL']].flatMap(([pattern, name]) =>
+          [`Literal[value=/${pattern}/]`, `Literal[regex.pattern=/${pattern}/]`, `TemplateElement[value.raw=/${pattern}/]`].map((selector) => ({
+            selector,
+            message: `Import ${name} from src/data/marketing.ts instead of repeating the URL.`,
+          })),
+        ),
       ],
     },
   },
