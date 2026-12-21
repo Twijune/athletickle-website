@@ -109,6 +109,6 @@ Add jump volume gradually, and count all your jumping (parkour, sport and gym) a
 
 Athletickle Parkour plans your gym strength and power work around your parkour practice. You tell it how often you practise parkour and how many gym days you want. Depending on your experience, the plan can include jump-focused blocks and sessions that pair a lift with a jump.
 
-It is built for people who already know the movements it names. Beginner free-weight mode emphasizes fundamental lifts, and demonstration videos show the movements, though some have no video. It doesn't teach parkour technique or schedule separate sprint workouts, and you need a gym. Your first four-week block is free, and later blocks need a subscription.
+It is built for people who already know the movements it names. Beginner free-weight mode emphasizes fundamental lifts, and demonstration videos show the movements, though some have no video. It doesn't teach parkour technique or schedule separate sprint workouts, and you need a gym. New subscribers can try a monthly or yearly plan free for one month through Google Play. The plan renews automatically unless you cancel.
 
 - **Athletickle Parkour:** [See Athletickle Parkour](/parkour) and [get it on Google Play](https://play.google.com/store/apps/details?id=com.athletickle.pk).

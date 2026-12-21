@@ -44,7 +44,13 @@ Use **Mika — Founder of Athletickle** publicly. The profile draft is the edito
 
 ## Strength Android release — 13 November 2026
 
-The public Google Play listing for `com.athletickle.str` returned HTTP 200 with the title “Athletickle Strength” and an Install action for `gl=FI` and `gl=US` (English). This verifies the public listing in those storefronts, not every country or device. The current listing still describes a free first four-week block, later subscription blocks and the 21-day pacing gate. Upcoming store-managed trial plans are not advertised by this release update.
+The public Google Play listing for `com.athletickle.str` returned HTTP 200 with the title “Athletickle Strength” and an Install action for `gl=FI` and `gl=US` (English). This verifies the public listing in those storefronts, not every country or device. The 1.0 listing described a free first four-week block. That offer is superseded by the 1.1 plan below.
 
 Download: https://play.google.com/store/apps/details?id=com.athletickle.str
 Product page: https://athletickle.com/strength
+
+## Google Play 1.1 — 21 December 2026
+
+Both Android apps have an active Google Play one-month trial on monthly and yearly plans. Google Play limits it to customers who have never subscribed in that app. Switching plans does not grant another trial. The plan renews automatically unless cancelled. Avoid fixed savings percentages across markets.
+
+In 1.1, an active trial or subscription is required to generate a program or unlock another block. A four-week training block and a calendar month of billing are different. The minimum interval between generated blocks is 21 days. Existing training remains on the device after expiry. Only advertise the offer on Google Play until other stores are configured.

@@ -45,7 +45,8 @@ export const editions = {
 } as const
 
 export const sharedFaq = [
-  ['What is free, and what requires a subscription?', 'The first complete four-week training block is free. Continuing into later blocks requires a subscription. A 21-day pacing gate applies before the next block can unlock, including for subscribers. Prices and billing terms are shown in the store purchase flow.'],
+  ['Who gets the free trial?', 'Google Play checks whether you’ve ever subscribed to this app. If you haven’t, you can get one free month on either plan. Switching between monthly and yearly plans doesn’t start another trial.'],
+  ['When can I start my next block?', 'In version 1.1, creating a program or adding a block requires an active trial or subscription. Each new block has a minimum 21-day wait from the day you generated the previous block.'],
   ['How much of the roadmap can I see?', 'Choose three or six four-week blocks: a 12- or 24-week direction. The sequence is visible up front, while detailed later blocks are generated as they unlock.'],
   ['Can I change the exercises?', 'Before saving a program, swap eligible exercises for equivalents. Some slots have no equivalent available. The prescribed dose is retained, and saved programs are fixed.'],
   ['Do I need gym equipment?', 'Yes. Gym access is assumed. A bodyweight preference influences exercise selection; it does not make the program equipment-free.'],

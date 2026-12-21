@@ -113,7 +113,7 @@ Many coaches believe deloads reduce injuries, and the consensus panel agreed the
 
 ## How Athletickle handles deloads
 
-Both apps plan training in four-week blocks on a 12- or 24-week roadmap, and every block includes a scheduled deload, planned in advance. They don't monitor your body or rewrite sessions in real time. Instead, your end-of-block check-in informs the next block. Your first four-week block is free, deload included, and later blocks need a subscription.
+Both apps plan training in four-week blocks on a 12- or 24-week roadmap, and every block includes a scheduled deload, planned in advance. They don't monitor your body or rewrite sessions in real time. Instead, your end-of-block check-in informs the next block. New subscribers can try a monthly or yearly plan free for one month through Google Play. The plan renews automatically unless you cancel.
 
 - **Athletickle Strength** is structured gym training for strength and muscle mass. [See Athletickle Strength](/strength) and [get it on Google Play](https://play.google.com/store/apps/details?id=com.athletickle.str).
 - **Athletickle Parkour** is for people whose main training is parkour, and builds complementary strength and power training around it. [See Athletickle Parkour](/parkour) and [get it on Google Play](https://play.google.com/store/apps/details?id=com.athletickle.pk).

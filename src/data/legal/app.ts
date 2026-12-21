@@ -31,8 +31,10 @@ import { LEGAL_DOCUMENTS_FI } from './app.fi';
  * WhatsApp). The old "the English version governs" clause cannot hold against a
  * consumer reading a translation, so both intros now say every language
  * version has the same content and a discrepancy is read in the user's favour.
- * Any edit here must be made to legal.fi.ts as well (legal.test.ts checks the
- * two stay parallel), and every new app language needs its own legal file.
+ * Any edit here must be made to every legal.<locale>.ts as well (legal.test.ts
+ * checks they stay parallel), and every new app language needs its own legal
+ * file. The de/es/pt/it/fr files (25 November 2026) are translations of this
+ * English text awaiting a native speaker's and a lawyer's read.
  *
  * NOT legal advice. A lawyer should review the injury/liability clauses
  * (sections 3-7), the narrow indemnity (11) and the subscription/withdrawal
@@ -263,26 +265,33 @@ const TERMS: LegalDocument = {
     {
       heading: '8. Subscriptions, Renewal & Cancellation',
       body:
-        'Athletickle has a free tier — your full first training mesocycle — and an ' +
-        'optional paid subscription that unlocks the rest of your periodization ' +
-        'roadmap. Subscriptions are sold and processed by the Apple App Store or Google ' +
-        'Play, not by us. The applicable price and billing period are shown to you in ' +
-        'the store before you confirm, and the charge is made to your store account.\n\n' +
-        'Subscriptions renew automatically for further periods of the same length until ' +
-        'you cancel. You can cancel at any time in your store’s subscription settings; ' +
-        'cancellation takes effect at the end of the period you have already paid for, ' +
-        'and you keep access until then. Both stores require cancellation at least 24 ' +
-        'hours before a period ends for it not to renew. Refunds are handled by the ' +
-        'store under its own policies — we cannot issue them.\n\n' +
-        'We may change subscription prices for future billing periods. Where we do, the ' +
-        'store will notify you in advance and, where the store requires it, ask for your ' +
-        'agreement; if you do not agree, your subscription simply will not renew at the ' +
-        'new price.\n\n' +
-        'Consumers in the EU, EEA, and UK: you normally have 14 days to withdraw from a ' +
-        'purchase of digital content. Where you ask for access to start immediately and ' +
-        'acknowledge that you lose the right of withdrawal once it does, that right ends ' +
-        'at that point, as the law permits. This does not affect your other statutory ' +
-        'rights under section 6, nor any more generous refund policy the store applies.',
+        'Generating training in Athletickle (creating a program and unlocking each ' +
+        'next mesocycle of its periodization roadmap) requires an active subscription. ' +
+        'Subscriptions are sold and processed by the Apple App Store or Google Play, ' +
+        'not by us. The applicable price and billing period, and any free trial you ' +
+        'are eligible for, are shown to you in the store before you confirm, and the ' +
+        'charge is made to your store account.\n\n' +
+        'Free trials are for new subscribers, and the store decides who is eligible. A ' +
+        'trial turns into a paid subscription when it ends unless you cancel at least ' +
+        '24 hours before the end of the trial. Programs and mesocycles generated while ' +
+        'your subscription or trial was active stay on your device, and you can keep ' +
+        'viewing and logging them after it ends.\n\n' +
+        'Subscriptions renew automatically for further periods of the same length ' +
+        'until you cancel. You can cancel at any time in your store’s subscription ' +
+        'settings; cancellation takes effect at the end of the period you have already ' +
+        'paid for, and you keep access until then. Both stores require cancellation at ' +
+        'least 24 hours before a period ends for it not to renew. Refunds are handled ' +
+        'by the store under its own policies — we cannot issue them.\n\n' +
+        'We may change subscription prices for future billing periods. Where we do, ' +
+        'the store will notify you in advance and, where the store requires it, ask ' +
+        'for your agreement; if you do not agree, your subscription simply will not ' +
+        'renew at the new price.\n\n' +
+        'Consumers in the EU, EEA, and UK: you normally have 14 days to withdraw from ' +
+        'a purchase of digital content. Where you ask for access to start immediately ' +
+        'and acknowledge that you lose the right of withdrawal once it does, that ' +
+        'right ends at that point, as the law permits. This does not affect your other ' +
+        'statutory rights under section 6, nor any more generous refund policy the ' +
+        'store applies.',
     },
     {
       heading: '9. Acceptable Use',
@@ -617,8 +626,13 @@ const HEALTH: LegalDocument = {
 /** The English documents. Screens use getLegalDocuments(locale). */
 export const LEGAL_DOCUMENTS: LegalDocument[] = [TERMS, PRIVACY, HEALTH];
 
+const LEGAL_BY_LOCALE: Record<Locale, LegalDocument[]> = {
+  en: LEGAL_DOCUMENTS,
+  fi: LEGAL_DOCUMENTS_FI,
+};
+
 export const getLegalDocuments = (locale: Locale = 'en'): LegalDocument[] =>
-  locale === 'fi' ? LEGAL_DOCUMENTS_FI : LEGAL_DOCUMENTS;
+  LEGAL_BY_LOCALE[locale];
 
 export const getLegalDocument = (
   id: LegalDocId,

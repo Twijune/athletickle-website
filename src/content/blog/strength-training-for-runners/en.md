@@ -138,6 +138,6 @@ Athletickle Strength is a structured gym plan for strength and muscle mass. You 
 
 If two days a week is what you have, there is a two-day option with less total volume: two full-body sessions a week, with progression and deloads still in the plan. You choose it when you create the program, and it stays with that program.
 
-Beginner free-weight mode emphasizes fundamental lifts, but the app assumes you already know the movements it names and have a gym. Demonstration videos show the movements, though some have no video. Your first four-week block is free, and later blocks need a subscription.
+Beginner free-weight mode emphasizes fundamental lifts, but the app assumes you already know the movements it names and have a gym. Demonstration videos show the movements, though some have no video. New subscribers can try a monthly or yearly plan free for one month through Google Play. The plan renews automatically unless you cancel.
 
 - **Athletickle Strength:** [See Athletickle Strength](/strength) and [get it on Google Play](https://play.google.com/store/apps/details?id=com.athletickle.str).

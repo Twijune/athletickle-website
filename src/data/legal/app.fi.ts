@@ -218,22 +218,29 @@ const TERMS_FI: LegalDocument = {
     {
       heading: '8. Tilaukset, uusiutuminen ja peruuttaminen',
       body:
-        'Athleticklessa on ilmainen taso – koko ensimmäinen harjoitusmesosyklisi – ' +
-        'ja vapaaehtoinen maksullinen tilaus, joka avaa loput ' +
-        'periodisointisuunnitelmastasi. Tilaukset myy ja käsittelee Applen App ' +
-        'Store tai Google Play, emme me. Sovellettava hinta ja laskutusjakso ' +
-        'näytetään sinulle sovelluskaupassa ennen kuin vahvistat ostoksen, ja ' +
-        'veloitus tehdään sovelluskaupan tililtäsi.\n\n' +
-        'Tilaukset uusiutuvat automaattisesti saman pituisiksi jaksoiksi, kunnes ' +
-        'perut ne. Voit perua tilauksen milloin tahansa sovelluskaupan ' +
-        'tilausasetuksissa; peruutus tulee voimaan jo maksamasi jakson lopussa, ja ' +
-        'käyttöoikeutesi säilyy siihen asti. Molemmat sovelluskaupat edellyttävät, ' +
-        'että peruutus tehdään vähintään 24 tuntia ennen jakson päättymistä, jotta ' +
-        'tilaus ei uusiudu. Hyvitykset käsittelee sovelluskauppa omien ' +
-        'käytäntöjensä mukaisesti – me emme voi myöntää niitä.\n\n' +
+        'Harjoittelun luominen Athletickle-sovelluksessa (ohjelman luominen ja sen ' +
+        'periodisointisuunnitelman jokaisen seuraavan mesosyklin avaaminen) edellyttää ' +
+        'voimassa olevaa tilausta. Tilauksia myyvät ja käsittelevät Apple App Store ' +
+        'tai Google Play, eivät me. Sovellettava hinta ja laskutusjakso sekä ' +
+        'mahdollinen ilmainen kokeilujakso, johon olet oikeutettu, näytetään sinulle ' +
+        'sovelluskaupassa ennen vahvistusta, ja veloitus tehdään ' +
+        'sovelluskauppatililtäsi.\n\n' +
+        'Ilmaiset kokeilujaksot on tarkoitettu uusille tilaajille, ja sovelluskauppa ' +
+        'päättää, kuka niihin on oikeutettu. Kokeilujakso muuttuu maksulliseksi ' +
+        'tilaukseksi sen päättyessä, ellet peru sitä viimeistään 24 tuntia ennen ' +
+        'kokeilujakson päättymistä. Tilauksen tai kokeilujakson aikana luodut ohjelmat ' +
+        'ja mesosyklit jäävät laitteellesi, ja voit katsoa ja kirjata niitä myös sen ' +
+        'päätyttyä.\n\n' +
+        'Tilaukset uusiutuvat automaattisesti saman pituisiksi jaksoiksi, kunnes perut ' +
+        'ne. Voit perua tilauksen milloin tahansa sovelluskaupan tilausasetuksissa; ' +
+        'peruutus tulee voimaan jo maksamasi jakson lopussa, ja käyttöoikeutesi säilyy ' +
+        'siihen asti. Molemmat sovelluskaupat edellyttävät, että peruutus tehdään ' +
+        'vähintään 24 tuntia ennen jakson päättymistä, jotta tilaus ei uusiudu. ' +
+        'Hyvitykset käsittelee sovelluskauppa omien käytäntöjensä mukaisesti – me emme ' +
+        'voi myöntää niitä.\n\n' +
         'Voimme muuttaa tilausten hintoja tulevia laskutusjaksoja varten. Jos teemme ' +
-        'niin, sovelluskauppa ilmoittaa sinulle etukäteen ja pyytää suostumustasi, ' +
-        'jos sovelluskauppa sitä edellyttää; jos et hyväksy muutosta, tilauksesi ei ' +
+        'niin, sovelluskauppa ilmoittaa sinulle etukäteen ja pyytää suostumustasi, jos ' +
+        'sovelluskauppa sitä edellyttää; jos et hyväksy muutosta, tilauksesi ei ' +
         'yksinkertaisesti uusiudu uudella hinnalla.\n\n' +
         'Kuluttajat EU:ssa, ETA-alueella ja Isossa-Britanniassa: sinulla on ' +
         'tavallisesti 14 päivää aikaa peruuttaa digitaalisen sisällön ostos. Jos ' +

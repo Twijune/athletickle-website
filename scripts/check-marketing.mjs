@@ -44,6 +44,11 @@ for (const [path, union] of [['terms', /parkour, climbing, snowboarding and surf
 }
 const strength = await readFile(resolve(root, 'dist/strength/index.html'), 'utf8')
 const parkour = await readFile(resolve(root, 'dist/parkour/index.html'), 'utf8')
+for (const [path, html] of [['strength', strength], ['parkour', parkour]]) {
+  assert.match(html, /one-month free trial on Google Play/i, path)
+  assert.match(html, /renews automatically/i, path)
+  assert.doesNotMatch(html, /first (four-week )?block (is )?free/i, path)
+}
 assert.match(strength, /two full-body sessions/i)
 assert.match(parkour, /currently only in Athletickle Strength/)
 assert.match(strength, /21-day/)

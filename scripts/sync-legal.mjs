@@ -18,6 +18,9 @@ const HEADER =
 
 // [source, target, [from, to] rewrites]: the app modules sit one level up
 // and import the app's i18n Locale type, which the site does not have.
+// The website publishes legal pages in English and Finnish only. Exclude
+// the five app-only translations and their imports from the browser bundle.
+const appOnlyLocales = ['de', 'es', 'pt', 'it', 'fr']
 const FILES = [
   ['src/data/company.ts', 'src/data/company.ts', []],
   [
@@ -27,6 +30,10 @@ const FILES = [
       ["from './company'", "from '../company'"],
       ["import type { Locale } from '../i18n';", "type Locale = 'en' | 'fi';"],
       ["from './legal.fi'", "from './app.fi'"],
+      ...appOnlyLocales.flatMap(code => [
+        [`import { LEGAL_DOCUMENTS_${code.toUpperCase()} } from './legal.${code}';\n`, ''],
+        [`  ${code}: LEGAL_DOCUMENTS_${code.toUpperCase()},\n`, ''],
+      ]),
     ],
   ],
   [

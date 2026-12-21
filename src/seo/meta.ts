@@ -82,7 +82,7 @@ export function landingMeta(): PageMeta {
 }
 
 export function editionMeta(edition: Edition): PageMeta {
-  return { title: `${editions[edition].name} | Structured Training`, description: `${editions[edition].short} First four-week block free. Now available on Android via Google Play.`, path: `/${edition}`, locale: 'en', ogType: 'website', ogImage: `/social/${edition}.png` }
+  return { title: `${editions[edition].name} | Structured Training`, description: `${editions[edition].short} One-month free trial for new subscribers on Google Play.`, path: `/${edition}`, locale: 'en', ogType: 'website', ogImage: `/social/${edition}.png` }
 }
 
 export function aboutMeta(): PageMeta {
