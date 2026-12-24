@@ -2,7 +2,7 @@
 title: "Progressive Overload: Der komplette Guide"
 description: "Was Progressive Overload bedeutet, warum Gewichte stagnieren, vier Wege, das Training härter zu machen, und wie du sie Woche für Woche anwendest."
 date: "2026-07-10"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "progressive-overload-guide"
 lang: "de"
 tags: ["training", "programming"]

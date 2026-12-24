@@ -2,7 +2,7 @@
 title: "La autorregulación basada en RIR, explicada"
 description: "Descubre qué significa RIR (repeticiones en reserva), por qué los porcentajes fijos fallan en días de fatiga y cómo autorregular tu entrenamiento día a día."
 date: "2026-07-18"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "rir-autoregulation"
 lang: "es"
 tags: ["autoregulation", "programming"]

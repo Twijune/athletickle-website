@@ -2,7 +2,7 @@
 title: "RIR-Based Autoregulation Explained"
 description: "Learn what Reps In Reserve means, why fixed percentages break down on tired days, and how RIR-based autoregulation matches training to your daily readiness."
 date: "2026-07-18"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "rir-autoregulation"
 lang: "en"
 tags: ["autoregulation", "programming"]

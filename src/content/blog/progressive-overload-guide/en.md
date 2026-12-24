@@ -2,7 +2,7 @@
 title: "Progressive Overload: The Complete Guide"
 description: "What progressive overload means, why lifts stall, the four ways to make training harder, and how to apply them week to week."
 date: "2026-07-10"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "progressive-overload-guide"
 lang: "en"
 tags: ["training", "programming"]

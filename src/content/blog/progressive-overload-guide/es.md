@@ -2,7 +2,7 @@
 title: "Sobrecarga progresiva: la guía completa"
 description: "Qué significa la sobrecarga progresiva, por qué se estancan las cargas, cuatro formas de endurecer el entrenamiento y cómo aplicarlas semana a semana."
 date: "2026-07-10"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "progressive-overload-guide"
 lang: "es"
 tags: ["training", "programming"]

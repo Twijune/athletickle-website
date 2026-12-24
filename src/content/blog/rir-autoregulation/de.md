@@ -2,7 +2,7 @@
 title: "RIR-basierte Autoregulation erklärt"
 description: "Erfahre, was Reps In Reserve bedeutet, warum feste Prozente an müden Tagen versagen und wie RIR-Autoregulation dein Training an deine Tagesform anpasst."
 date: "2026-07-18"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "rir-autoregulation"
 lang: "de"
 tags: ["autoregulation", "programming"]

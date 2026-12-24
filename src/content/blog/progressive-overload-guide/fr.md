@@ -2,7 +2,7 @@
 title: "Surcharge progressive : le guide complet"
 description: "Ce que signifie la surcharge progressive, pourquoi les charges stagnent, quatre moyens de durcir l'entraînement et comment les appliquer chaque semaine."
 date: "2026-07-10"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "progressive-overload-guide"
 lang: "fr"
 tags: ["training", "programming"]

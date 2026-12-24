@@ -2,7 +2,7 @@
 title: "L'autorégulation par le RIR expliquée"
 description: "Découvre le RIR (Reps In Reserve), pourquoi les pourcentages fixes lâchent les jours de fatigue et comment l'autorégulation adapte la charge à ta forme."
 date: "2026-07-18"
-updated: "2026-11-22"
+updated: "2026-12-24"
 slug: "rir-autoregulation"
 lang: "fr"
 tags: ["autoregulation", "programming"]
