@@ -1,7 +1,6 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import BlogLayout from './BlogLayout'
-import { EMAIL_DOMAIN, EMAIL_USER } from '../data/company'
+import ObfuscatedEmail from './ObfuscatedEmail'
 import { legalPath, legalUpdated, siteLegalDocument, type SiteLang, type SiteLegalId } from '../data/legal/site'
 
 // Renders a legal document (the same text the apps bundle, see
@@ -25,22 +24,8 @@ const breakableTitle = (title: string) =>
 
 const LINK_CLASS = 'text-[#D1622A] underline underline-offset-4 hover:text-[#E07B45] transition-colors'
 
-// The address is written into the DOM only after mount, so the prerendered
-// HTML that scrapers read never contains it (same as the Contact page).
 function Email({ lang }: { lang: SiteLang }) {
-  const ref = useRef<HTMLAnchorElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const address = `${EMAIL_USER}@${EMAIL_DOMAIN}`
-    el.href = `mailto:${address}`
-    el.textContent = address
-  }, [])
-  return (
-    <a ref={ref} href="/contact" className={`${LINK_CLASS} break-all`}>
-      {LABELS[lang].emailLoading}
-    </a>
-  )
+  return <ObfuscatedEmail placeholder={LABELS[lang].emailLoading} className={`${LINK_CLASS} break-all`} />
 }
 
 const EXTERNAL: Record<string, string> = {

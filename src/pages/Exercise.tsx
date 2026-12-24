@@ -79,10 +79,14 @@ function useDevExercise(slug: string | undefined, embedded: ExerciseEntry | null
   useEffect(() => {
     if (!import.meta.env.DEV || embedded) return
     let live = true
-    import('../data/exercises.json').then((module) => {
-      const list = module.default as ExerciseEntry[]
-      if (live) setEntry(list.find((exercise) => exercise.slug === slug) ?? null)
-    })
+    import('../data/exercises.json')
+      .then((module) => {
+        const list = module.default as ExerciseEntry[]
+        if (live) setEntry(list.find((exercise) => exercise.slug === slug) ?? null)
+      })
+      .catch(() => {
+        if (live) setEntry(null)
+      })
     return () => {
       live = false
     }

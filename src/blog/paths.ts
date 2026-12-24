@@ -22,7 +22,7 @@ export interface Alternate {
  */
 export function blogAlternates(slug?: string, locales: readonly Locale[] = LOCALES): Alternate[] {
   return [
-    ...locales.map((locale) => ({ hreflang: locale as string, path: blogPath(locale, slug) })),
+    ...locales.map((locale) => ({ hreflang: locale, path: blogPath(locale, slug) })),
     { hreflang: 'x-default', path: blogPath('en', slug) },
   ]
 }
@@ -35,12 +35,12 @@ export function blogSlugFromPath(pathname: string): string | null {
   return pathname.startsWith(prefix) ? pathname.slice(prefix.length) || null : null
 }
 
-/** Locale pinned by the URL, or null when the page manages its own locale. */
 /** Content language of a page that differs from the site locales (the Finnish legal pages). */
 export function contentLangFromPath(pathname: string): 'fi' | null {
   return pathname.startsWith('/fi/') ? 'fi' : null
 }
 
+/** Locale pinned by the URL, or null when the page manages its own locale. */
 export function localeFromPath(pathname: string): Locale | null {
   for (const locale of PREFIXED_LOCALES) {
     if (pathname === `/${locale}/blog` || pathname.startsWith(`/${locale}/blog/`)) {

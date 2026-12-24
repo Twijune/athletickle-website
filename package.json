@@ -8,9 +8,12 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && bun scripts/prerender.ts",
     "lint": "eslint .",
     "preview": "vite preview",
-    "routing": "node scripts/generate-statichost-routing.mjs",
-    "check:dist": "node scripts/check-marketing.mjs",
-    "check": "bun run lint && bun run build && bun run routing && bun run check:dist",
+    "routing": "bun scripts/generate-statichost-routing.ts",
+    "check:dist": "bun scripts/check-marketing.mjs",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "verify": "bun run check && bun run e2e",
+    "check": "bun run lint && bun run test && bun run build && bun run routing && bun run check:dist",
     "check:paths": "node scripts/check-local-paths.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
@@ -27,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.10.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -37,6 +41,7 @@
     "globals": "^17.14.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -21,7 +21,7 @@ const files = import.meta.glob('../content/blog/**/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
-}) as Record<string, string>
+})
 
 const PATH_RE = /content\/blog\/([^/]+)\/([a-z]{2})\.md$/
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
