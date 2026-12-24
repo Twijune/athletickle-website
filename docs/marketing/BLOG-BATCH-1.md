@@ -53,7 +53,7 @@ The app source code is not available. Product statements must come from the file
   - Parkour: `[See Athletickle Parkour](/parkour)` and `[get it on Google Play](https://play.google.com/store/apps/details?id=com.athletickle.pk)`
   - Strength: `[See Athletickle Strength](/strength)` and `[get it on Google Play](https://play.google.com/store/apps/details?id=com.athletickle.str)`
   - For a post covering both apps, link both.
-- Mention the free first four-week block if it fits ("your first four-week block is free", never "four weeks free", which reads like a timed trial). Don't mention prices, trials or release dates, and don't call the apps pre-launch.
+- Explain how the four-week training block fits into the trial. If you’ve never subscribed to this app, try one month free on Google Play with either plan. Your subscription renews automatically at the price shown unless you cancel in Google Play before the trial ends.
 - The checker bans "unlock", which the site uses a lot. Write "becomes available" or "continue into later blocks" instead.
 - At most one other product mention in the body, and only where it answers the reader's question.
 - Never name competitors. Never name Athletica's athletes, teams or clients.

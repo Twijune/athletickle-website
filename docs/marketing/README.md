@@ -1,13 +1,13 @@
 # Athletickle launch kit
 
-Prepared 23 September 2026. Both apps are pre-launch. This kit is ready for founder review; no community posts, invitations, store submissions or deployment have been sent.
+Updated 22 December 2026. Both editions are available on Google Play. Use the 1.1 trial language below in all new drafts.
 
 ## What is implemented
 
 - Benefit-led homepage in English, French, German and Spanish.
 - `/parkour`, `/strength`, `/about` in English, with distinct metadata and 1200×630 social cards.
 - Working Discord recruitment links; no mailing list or new app analytics.
-- Edition-specific feature claims, free-block explanation, subscription pacing and offline limitations.
+- Edition-specific feature claims, one-month trial terms, subscription pacing and offline limitations.
 - Revised blog product claims across existing translations.
 - Obsolete screenshots removed from visible pages. The replacement roadmap graphic is explicitly an illustration, not a native screenshot.
 
@@ -20,23 +20,17 @@ Prepared 23 September 2026. Both apps are pre-launch. This kit is ready for foun
 5. Use [store copy](STORE-COPY.md) after verifying the release build and actual store availability.
 6. Complete [release and capture checks](RELEASE-CHECKLIST.md) before larger creator exposure.
 
-## Six-week working schedule
+## January 2027 · Strength
 
-| Week | Founder work | Output |
-|---|---|---|
-| 1 | Review copy and coaching bio; review local website | Accurate product pages and founder story |
-| 2 | Configure Discord; prepare install instructions for actual builds | Start-here flow and two creator briefs |
-| 3–4 | Invite 20 Parkour and 10 Strength testers; approach 3–5 known creators/coaches | Small, supported beta cohort |
-| 5–6 | Weekly Q&A; inspect activation issues; gather voluntary feedback | Prioritized fixes and authentic early stories |
-| Four weeks after each tester starts | Ask about the completed block | Permissioned case-study candidates |
+Headline: **Give your strength training a direction.** Hook for posts: **What comes after week four?** Show a three-day plan for different goals. Lead viewers to Google Play. Use the product page comparison for people who want to see the programming first.
 
-Budget five hours per week: content 2h, relationships 1h, Discord 1h, measurement/review 1h. If website or build preparation exceeds this, extend the calendar rather than advertise an unready build.
+If you’ve never subscribed to this app, try one month free on Google Play with either plan. Your subscription renews automatically at the price shown unless you cancel in Google Play before the trial ends. An active trial or subscription is required to generate a plan or another block. Allow at least 21 days between blocks. You can still view and log generated workouts on this phone after expiry.
+
+Track new trial starts in January and subsequent first payments in February or March. Keep test accounts out of the totals. Track creator responses separately from store metrics. Ask about actual training only through voluntary feedback. Keep paid distribution off until a budget is agreed.
 
 ## Measures and decisions
 
 Targets are internal planning goals, not advertised promises: 30 recruited testers, 20 self-reported first sessions and 10 substantive feedback conversations. Record weekly totals per edition.
-
-Website visits come from the current website analytics where available. Discord invite counts show joins, not installs. Installs and training milestones are voluntarily self-reported. Do not infer paid conversions or retention from a click, and do not merge training data with audience tracking.
 
 Once there are 20 tester responses, if fewer than half have generated a program or completed a first session, pause wider creator invitations and investigate the onboarding issue. Expand the next cohort after five independent visitors can explain the offer, installation instructions have been exercised, and first-session blockers are resolved. A threshold is an operating rule, not proof of product efficacy.
 

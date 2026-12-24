@@ -4,7 +4,7 @@ One weekly topic, reused as a short founder post, a product walkthrough and a Di
 
 ## Week 1 — Strength around parkour
 
-**Post:** “Parkour practice is already training. The complementary work should account for it. Athletickle Parkour asks how often you practise and how many complementary sessions you want, then builds a strength-and-power roadmap. I’m looking for a small first group to try it and tell me what needs work. We’re coordinating the pre-launch beta on Discord: athletickle.com/parkour.”
+**Post:** “Parkour practice is already training. The complementary work should account for it. Athletickle Parkour asks how often you practise and how many complementary sessions you want, then builds a strength-and-power roadmap. See the Android app at athletickle.com/parkour.”
 
 **Walkthrough:** enter an actual test profile → show its generated roadmap → open the first session. Explain that the app programs complementary work, not the technical parkour practice itself.
 
@@ -12,7 +12,7 @@ One weekly topic, reused as a short founder post, a product walkthrough and a Di
 
 ## Week 2 — What a block looks like
 
-**Post:** “A plan is easier to follow when you can see where it is going. Athletickle starts with a 12- or 24-week roadmap, then builds the detailed training one four-week block at a time. The first block is free and includes a planned deload. Both apps are pre-launch; meet me and the first testers at athletickle.com.”
+**Post:** “A plan is easier to follow when you can see where it is going. Athletickle starts with a 12- or 24-week roadmap, then builds the detailed training one four-week block at a time. Start with a full four-week block, including a planned deload. If you’ve never subscribed to this app, try one month free on Google Play with either plan. Your subscription renews automatically at the price shown unless you cancel in Google Play before the trial ends. athletickle.com/strength”
 
 **Walkthrough:** show the sequence separately from the first block's four weeks. Do not imply that all future workouts are unlocked for free. Mention the 21-day pacing gate when explaining continuation.
 

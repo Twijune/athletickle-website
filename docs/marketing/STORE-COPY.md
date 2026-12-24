@@ -23,7 +23,7 @@ Tell Athletickle Parkour how often you practise parkour, how many complementary 
 - Keep programs and logs locally without an Athletickle account.
 - Use the end-of-block check-in to inform the next block.
 
-Your first complete four-week block is free, including its scheduled deload. Later blocks require a subscription and a minimum 21-day wait before the next block unlocks, including for subscribers.
+Train through a four-week block, including a planned lighter week. If you’ve never subscribed to this app, try one month free on Google Play with either plan. Your subscription renews automatically at the price shown unless you cancel in Google Play before the trial ends. An active trial or subscription is required to generate a plan or another block. Allow at least 21 days between blocks. You can still view and log generated workouts on this phone after expiry.
 
 Gym access is assumed. This app programs complementary training, not technical parkour practice. Demonstrations and store operations need connectivity; premium access has a three-day offline grace period. There is no cloud backup or cross-device sync.
 
@@ -50,7 +50,7 @@ Choose your weekly frequency, experience and training emphasis. Athletickle Stre
 
 Your generated block is ready to follow without logging every set. Logged cues suggest a direction, not a kilogram number. The end-of-block check-in informs the next block rather than rewriting your current workouts.
 
-Your first complete four-week block is free. Later blocks require a subscription and a minimum 21-day wait before the next block unlocks, including for subscribers.
+Train through a four-week block, including a planned lighter week. If you’ve never subscribed to this app, try one month free on Google Play with either plan. Your subscription renews automatically at the price shown unless you cancel in Google Play before the trial ends. An active trial or subscription is required to generate a plan or another block. Allow at least 21 days between blocks. You can still view and log generated workouts on this phone after expiry.
 
 Gym access is assumed. Demonstrations and store operations need connectivity; premium access has a three-day offline grace period. There is no cloud backup or cross-device sync.
 
@@ -62,6 +62,6 @@ Gym access is assumed. Demonstrations and store operations need connectivity; pr
 | 2 | Your parkour frequency is part of the plan | Choose muscle, strength or both |
 | 3 | Know your sets, reps, effort and rest | Two-day training, planned from the start |
 | 4 | Review eligible exercise swaps before saving | Get load-direction cues from your logs |
-| 5 | A complete first four-week block, free | A complete first four-week block, free |
+| 5 | A full four-week training block | A full four-week training block |
 
 Use real release-build screens and actual demonstration data. Capture both editions separately, preserve the interface, and use the approved edition icons. The marketing site's diagrams do not satisfy this screenshot requirement.

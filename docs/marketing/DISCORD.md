@@ -20,20 +20,20 @@ Welcome to Athletickle. I’m building two training apps:
 **Parkour:** complementary strength and power built around your parkour training.
 **Strength:** structured gym training for strength and muscle mass, including a two-day reduced-volume option.
 
-Both apps are pre-launch. This is where I’ll share test-build announcements, answer product questions and collect feedback.
+Both apps are available on Android through Google Play. Ask questions and share feedback here.
 
 1. Choose Parkour, Strength or both in the role selector once it is configured.
-2. Read #announcements for the current build status. An invitation to this server is not a guarantee of immediate app access.
-3. When a build is available, follow the installation post for your platform.
+2. Pick your app at https://athletickle.com.
+3. Check Google Play for compatibility and your local offer.
 4. Put questions and issues in the feedback forum. Tell me your edition, platform, app version, what you tried and what happened.
 
-Your first complete four-week block is free. Later blocks require a subscription and are paced: the next block cannot unlock before 21 days. Billing details will be shown in the store flow, not collected here.
+If you’ve never subscribed to this app, try one month free on Google Play with either plan. Your subscription renews automatically at the price shown unless you cancel in Google Play before the trial ends. An active trial or subscription is required to generate a plan or another block. Allow at least 21 days between blocks. You can still view and log generated workouts on this phone after expiry.
 
 The apps keep training data locally. Anything you choose to post on Discord is shared here; avoid posting private details you don’t want others to see.
 
 ## Announcement to publish now, after server setup
 
-We’re preparing the first Athletickle Parkour and Strength test builds. Want to help shape them? Choose your edition role, say what you train for, and watch this channel for installation details. I’m particularly interested in whether the first program is clear enough to use without me explaining every step.
+Athletickle Strength and Parkour 1.1 are on Google Play. Which goal did you pick, and what surprised you about the next four weeks?
 
 ## Build announcement template — fill only from a tested build
 
@@ -54,7 +54,7 @@ Never post an empty or placeholder access URL. If a platform is not ready, state
 
 **After four weeks:** Did you finish the block? What helped you follow it, and what got in the way? Would you choose to continue? Why?
 
-**Testimonial permission:** Would you be comfortable with me quoting your feedback on the website? I’ll send the exact quote and the name/handle I would display for your approval first. Saying no has no effect on beta access.
+**Testimonial permission:** Would you be comfortable with me quoting your feedback on the website? I’ll send the exact quote and the name/handle I would display for your approval first. Saying no has no effect on app access.
 
 ## New-member acceptance check
 

@@ -7,7 +7,7 @@ App roots: `../ParkourTrainingApp` (PK), `../Athletickle STR` (STR), relative to
 | Claim | Edition | Evidence under app root | Required qualification |
 |---|---|---|---|
 | 12- or 24-week roadmap | Both | `src/services/ProgramService.ts`, `src/screens/CreateProgramScreen.tsx` | Three or six four-week blocks; only first block is materialized initially |
-| First complete four-week block free | Both | `src/screens/CreateProgramScreen.tsx`, subscription context | Later blocks require subscription; both apps are pre-launch |
+| One-month introductory trial | Both | Google Play 1.1 offer settings, verified 21 December | New subscribers to that app. Subscription renews automatically unless cancelled. |
 | 21-day unlock pacing | Both | `UNLOCK_MIN_DAYS` in `src/services/ProgramService.ts` | Also applies to subscribers |
 | Two-day reduced-volume mode | STR | `src/data/prog.json` minimalEffectiveDose, Create screen | Selected at creation and persists; no promised workout duration |
 | Muscle/strength and upper/lower emphasis | STR | Create screen; `src/services/VolumeService.ts` | A programming bias, not an absolute filter |
@@ -54,3 +54,15 @@ Product page: https://athletickle.com/strength
 Both Android apps have an active Google Play one-month trial on monthly and yearly plans. Google Play limits it to customers who have never subscribed in that app. Switching plans does not grant another trial. The plan renews automatically unless cancelled. Avoid fixed savings percentages across markets.
 
 In 1.1, an active trial or subscription is required to generate a program or unlock another block. A four-week training block and a calendar month of billing are different. The minimum interval between generated blocks is 21 days. Existing training remains on the device after expiry. Only advertise the offer on Google Play until other stores are configured.
+
+## Strength 1.1 programming examples · 22 December 2026
+
+Eight reachable block types across eligible profiles. Hypertrophy, High-Volume Hypertrophy, Strength-Hypertrophy, Static, Neural/Strength, STR + Volume, Daily Undulating and Weekly Undulating. The last four require at least intermediate experience. Other settings can narrow selection. Explosive is excluded from Strength roadmaps. Distinguish block types from session types and avoid ranking competitors.
+
+For the comparison in StrengthRoadmap.tsx, use ProgramService.generateProgram at 8d3793b with three strength sessions, zero other sport sessions, intermediate experience, moderately active, three blocks and all special flags off. Reset a test-only pseudorandom sequence before each run with the seed below, next unsigned 32-bit value = 1664525 × previous + 1013904223 modulo 2³², then divide by 2³². Change trainingFocus and the seed only.
+
+- neural (Strength), seed 2027 → Strength-Hypertrophy → Neural/Strength → STR + Volume
+- hypertrophy (Muscle), seed 2032 → Strength-Hypertrophy → High-Volume Hypertrophy → Hypertrophy
+- balanced (Both), seed 2031 → Strength-Hypertrophy → Daily Undulating → Strength-Hypertrophy
+
+The seeds were picked to show common sequences; for this profile each appears in roughly 3–5% of generated plans, among more than 100 possible sequences. Goal changes the odds, not a fixed outcome, so never present an example as the plan a goal produces. The same opening type does not imply identical exercise prescriptions. Verify against src/services/ProgramService.ts, src/data/prog.json and src/i18n/en.ts when updating.

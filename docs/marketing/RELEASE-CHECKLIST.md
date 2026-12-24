@@ -4,15 +4,15 @@
 
 - Verify `/`, `/parkour`, `/strength`, `/about` at mobile and desktop widths.
 - Switch homepage through EN/FR/DE/ES. New product and founder pages are explicitly English.
-- Follow every primary CTA to the valid public Discord invitation; verify it as a new member.
+- Check that each Google Play link opens the correct app and that the Discord invitation works.
 - Confirm each product page has its own canonical URL, description, social card and sitemap entry.
 - Confirm all pages remain readable before JavaScript hydration and that no stale screenshots or unsupported claims are rendered.
 - Review the existing contact/legal changes already in the repository separately. This marketing implementation preserves them.
 - Native-speaker editorial review is recommended before localized promotion; machine-authored translations are included for consistency.
 
-## Real screenshots still needed
+## Screenshot refresh
 
-No Android device was connected during implementation. Old broken-icon screenshots were removed from the visible site. Labelled HTML program illustrations are the interim replacement.
+Use the 1.1 Play captures as a starting point for Android marketing. Keep the web diagrams labelled as examples.
 
 Capture from the actual candidate build on Android/iOS as available:
 1. Parkour creation inputs with an ordinary alias; no “Hello world” or private data.
@@ -23,11 +23,11 @@ Capture from the actual candidate build on Android/iOS as available:
 
 Check selected profile, app version and screenshots together. Do not manually replace exercise doses in a screenshot. Crop only irrelevant device chrome. Store resulting images in `public/screenshots/` with edition/version in filenames and a short capture ledger. Replace ProgramPreview only after these are reviewed; preserve descriptive alt text and explicit edition identity.
 
-## Beta readiness
+## Release readiness
 
 - Install the actual build from its actual distribution URL on each offered platform.
 - Create → inspect → eligible swap → save → reopen → first session → log/export.
-- Verify free first block, subscription flow and restore behavior with the app release checklist, not marketing code.
+- Verify the one-month trial for an eligible account, regular checkout for a returning subscriber, cancellation and restore.
 - Test offline behavior and verify demonstrated video URLs.
 - Record and communicate known limitations; do not promise an unavailable platform or release date.
 
