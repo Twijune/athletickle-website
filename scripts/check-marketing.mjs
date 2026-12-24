@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { INSTAGRAM_URL, X_URL } from '../src/data/marketing.ts'
 const root = resolve(import.meta.dirname, '..')
 const sitemap = await readFile(resolve(root, 'dist/sitemap.xml'), 'utf8')
 const pages = ['', 'parkour', 'strength', 'about']
@@ -9,6 +10,7 @@ for (const path of pages) {
   const html = await readFile(resolve(root, 'dist', path, 'index.html'), 'utf8')
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${path}: one H1`)
   assert.match(html, /href="https:\/\/discord.gg\/PrXwF4QSuf"/, `${path}: Discord CTA`)
+  for (const url of [INSTAGRAM_URL, X_URL]) assert.ok(html.includes(`href="${url}"`), `${path}: footer link to ${url} (src/components/SiteFooter.tsx)`)
   assert.match(html, /rel="canonical"/, `${path}: canonical`)
   assert.match(html, /property="og:image" content="[^\"]+\/social\//, `${path}: dedicated preview`)
   assert.ok(sitemap.includes(`/${path}</loc>`), `${path}: sitemap entry`)
@@ -41,6 +43,14 @@ for (const [path, union] of [['terms', /parkour, climbing, snowboarding and surf
   const html = await readFile(resolve(root, 'dist', path, 'index.html'), 'utf8')
   assert.match(html, union, `${path}: §4 covers both editions`)
   assert.match(html, /safety pins|turvatankoja/, `${path}: STR heavy-load bullet`)
+}
+// Search engines read the brand's profiles from the Organization's sameAs.
+const landing = await readFile(resolve(root, 'dist/index.html'), 'utf8')
+const organization = [...landing.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+  .map(([, json]) => JSON.parse(json))
+  .find((entry) => entry['@type'] === 'Organization')
+for (const url of [INSTAGRAM_URL, X_URL]) {
+  assert.ok(organization?.sameAs?.includes(url), `landing: Organization sameAs must list ${url} (src/seo/meta.ts)`)
 }
 const strength = await readFile(resolve(root, 'dist/strength/index.html'), 'utf8')
 const parkour = await readFile(resolve(root, 'dist/parkour/index.html'), 'utf8')

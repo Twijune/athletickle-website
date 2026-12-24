@@ -1,4 +1,12 @@
-import { editions, type Edition } from '../data/marketing'
+import {
+  DISCORD_URL,
+  INSTAGRAM_URL,
+  PARKOUR_PLAY_URL,
+  STRENGTH_PLAY_URL,
+  X_URL,
+  editions,
+  type Edition,
+} from '../data/marketing'
 import type { Locale } from '../i18n/translations'
 import { blogAlternates, blogPath, type Alternate } from '../blog/paths'
 import { getPostLocales, type Post } from '../blog/posts'
@@ -64,6 +72,8 @@ const ORGANIZATION_JSON_LD = {
     '@type': 'ImageObject',
     url: `${SITE_URL}/athletickle-favicon-256.png`,
   },
+  // The brand's public profiles, so search engines can tie them to this site.
+  sameAs: [PARKOUR_PLAY_URL, STRENGTH_PLAY_URL, INSTAGRAM_URL, X_URL, DISCORD_URL],
 }
 
 export function landingMeta(): PageMeta {
