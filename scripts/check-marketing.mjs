@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CONTACT_EMAIL } from '../src/data/company.ts'
-import { DISCORD_URL, INSTAGRAM_URL, X_URL } from '../src/data/marketing.ts'
+import { DISCORD_URL, INSTAGRAM_URL, PARKOUR_PLAY_URL, STRENGTH_PLAY_URL, X_URL } from '../src/data/marketing.ts'
 const root = resolve(import.meta.dirname, '..')
 const sitemap = await readFile(resolve(root, 'dist/sitemap.xml'), 'utf8')
 const pages = ['', 'parkour', 'strength', 'about']
@@ -48,14 +48,28 @@ for (const [path, union] of [['terms', /parkour, climbing, snowboarding and surf
   assert.match(html, union, `${path}: §4 covers both editions`)
   assert.match(html, /safety pins|turvatankoja/, `${path}: STR heavy-load bullet`)
 }
-// Search engines read the brand's profiles from the Organization's sameAs.
-const landing = await readFile(resolve(root, 'dist/index.html'), 'utf8')
-const organization = [...landing.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
-  .map(([, json]) => JSON.parse(json))
-  .find((entry) => entry['@type'] === 'Organization')
-for (const url of [INSTAGRAM_URL, X_URL]) {
+// Structured data: the brand's profiles, each app page's own listing, and the
+// blog's author and dates.
+const jsonLd = (html, type) =>
+  [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .map(([, json]) => JSON.parse(json))
+    .find((entry) => entry['@type'] === type)
+const organization = jsonLd(await readFile(resolve(root, 'dist/index.html'), 'utf8'), 'Organization')
+for (const url of [PARKOUR_PLAY_URL, STRENGTH_PLAY_URL, INSTAGRAM_URL, X_URL]) {
   assert.ok(organization?.sameAs?.includes(url), `landing: Organization sameAs must list ${url} (src/seo/meta.ts)`)
 }
+for (const [path, listing] of [['parkour', PARKOUR_PLAY_URL], ['strength', STRENGTH_PLAY_URL]]) {
+  const html = await readFile(resolve(root, 'dist', path, 'index.html'), 'utf8')
+  const app = jsonLd(html, 'SoftwareApplication')
+  assert.equal(app?.installUrl, listing, `${path}: SoftwareApplication must link its own Play listing`)
+  assert.ok(html.includes(`href="${listing}"`), `${path}: visible Play link`)
+  assert.equal(app.offers, undefined, `${path}: no price in the app data; Google Play decides price and trial eligibility`)
+}
+const rirPost = await readFile(resolve(root, 'dist/blog/rir-autoregulation/index.html'), 'utf8')
+const posting = jsonLd(rirPost, 'BlogPosting')
+assert.equal(posting?.author?.['@type'], 'Organization', 'blog: posts are by Athletickle, with no personal byline')
+assert.ok(posting.dateModified > posting.datePublished, 'blog: `updated` in the frontmatter sets dateModified')
+assert.ok(rirPost.includes(`property="article:modified_time" content="${posting.dateModified}T00:00:00Z"`), 'blog: article:modified_time')
 const strength = await readFile(resolve(root, 'dist/strength/index.html'), 'utf8')
 const parkour = await readFile(resolve(root, 'dist/parkour/index.html'), 'utf8')
 for (const [path, html] of [['strength', strength], ['parkour', parkour]]) {

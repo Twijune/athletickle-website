@@ -24,6 +24,7 @@ export interface PageMeta {
   /** Site path, or an absolute URL for an image hosted elsewhere. */
   ogImage: string
   publishedTime?: string
+  modifiedTime?: string
   alternates?: Alternate[]
   jsonLd?: Record<string, unknown>[]
   noindex?: boolean
@@ -76,6 +77,11 @@ const ORGANIZATION_JSON_LD = {
   sameAs: [PARKOUR_PLAY_URL, STRENGTH_PLAY_URL, INSTAGRAM_URL, X_URL, DISCORD_URL],
 }
 
+const PLAY_URL: Record<Edition, string> = {
+  parkour: PARKOUR_PLAY_URL,
+  strength: STRENGTH_PLAY_URL,
+}
+
 export function landingMeta(): PageMeta {
   return {
     title: `${SITE_NAME} — Parkour & Strength Training`,
@@ -92,7 +98,24 @@ export function landingMeta(): PageMeta {
 }
 
 export function editionMeta(edition: Edition): PageMeta {
-  return { title: `${editions[edition].name} | Structured Training`, description: `${editions[edition].short} One-month free trial for new subscribers on Google Play.`, path: `/${edition}`, locale: 'en', ogType: 'website', ogImage: `/social/${edition}.png` }
+  return { title: `${editions[edition].name} | Structured Training`, description: `${editions[edition].short} One-month free trial for new subscribers on Google Play.`, path: `/${edition}`, locale: 'en', ogType: 'website', ogImage: `/social/${edition}.png`, jsonLd: [editionJsonLd(edition)] }
+}
+
+// No offers: a plan needs a trial or subscription, and only Google Play knows
+// the visitor's price and trial eligibility. A price of 0 would mislead.
+function editionJsonLd(edition: Edition): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: editions[edition].name,
+    description: editions[edition].short,
+    url: `${SITE_URL}/${edition}`,
+    image: `${SITE_URL}/social/${edition}.png`,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Android',
+    installUrl: PLAY_URL[edition],
+    publisher: ORGANIZATION_JSON_LD,
+  }
 }
 
 export function aboutMeta(): PageMeta {
@@ -121,6 +144,7 @@ export function blogPostMeta(post: Post): PageMeta {
     ogImage: post.cover ?? DEFAULT_OG_IMAGE,
     // full ISO datetime — the OG spec expects a datetime, not a bare date
     publishedTime: `${post.date}T00:00:00Z`,
+    ...(post.updated ? { modifiedTime: `${post.updated}T00:00:00Z` } : {}),
     alternates: blogAlternates(post.slug, getPostLocales(post.slug)),
     jsonLd: [
       {
@@ -129,7 +153,7 @@ export function blogPostMeta(post: Post): PageMeta {
         headline: post.title,
         description: post.description,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated ?? post.date,
         inLanguage: post.lang,
         image: `${SITE_URL}${post.cover ?? DEFAULT_OG_IMAGE}`,
         mainEntityOfPage: `${SITE_URL}${path}`,
@@ -271,6 +295,9 @@ export function renderHead(meta: PageMeta): string {
   )
   if (meta.publishedTime) {
     tags.push(`<meta property="article:published_time" content="${meta.publishedTime}" />`)
+  }
+  if (meta.modifiedTime) {
+    tags.push(`<meta property="article:modified_time" content="${meta.modifiedTime}" />`)
   }
   tags.push(
     '<meta name="twitter:card" content="summary_large_image" />',
