@@ -8,7 +8,8 @@ Install dependencies using the existing `bun.lock`, then run `bun run dev`.
 
 - `bun run build`: type-check, client build, server build and prerendering.
 - `bun run lint`: ESLint.
-- `node scripts/check-marketing.mjs`: check built landing pages, CTAs, metadata, sitemap and social images.
+- `bun run check:dist`: check the built pages, CTAs, metadata, sitemap, social images and response headers.
+- `bun run check`: lint, build, routing and `check:dist` in one go. CI runs this on every pull request and push to `main`; run it before opening a PR.
 - `bun run preview`: inspect the production build locally.
 - `bun run check:paths`: fail if any tracked file contains an absolute home-directory path. The repo is public, so these must not be committed. `bun install` enables a pre-commit hook (`.githooks/pre-commit`) that runs the same check on staged files, and a GitHub Actions workflow repeats it on every pull request.
 
@@ -16,13 +17,13 @@ The build requires Bun for `scripts/prerender.ts`. That script can also run dire
 
 ## Statichost deployment
 
-[`statichost.yml`](statichost.yml) defines the production build: Node 24, Bun 1.3.14, dependencies from `bun.lock`, and output in `dist`. Statichost reads this configuration from the repository instead of relying on the dashboard's build command.
+[`statichost.yml`](statichost.yml) defines the production build: Node 24, Bun 1.3.14, dependencies from `bun.lock`, and output in `dist`. Statichost reads this configuration from the repository instead of relying on the dashboard's build command. The build ends with `bun run check:dist`, so a page that fails the checks is not deployed.
 
 After prerendering, [`scripts/generate-statichost-routing.mjs`](scripts/generate-statichost-routing.mjs) generates `dist/_redirects` from the built pages. It preserves slash-free URLs with forced 308 redirects and 200 rewrites, including nested translated blog routes. Unknown URLs still use `404.html` with a 404 status. The current trailing-slash redirects drop query strings on Statichost.
 
 Production remains indexable: this configuration does not add the test site's `X-Robots-Tag: noindex, nofollow` header. Custom domains are managed in Statichost's domain settings, separately from the build configuration.
 
-[`public/_headers`](public/_headers) sets the security headers Statichost sends with every response: no framing by other sites, a strict referrer policy, no access to device features, and a Content-Security-Policy. The policy lists every outside origin the site loads from (Glyphex analytics, Google Fonts files and the exercise-video CDN). A new third-party script, font, image or video host must be added there, or browsers will block it. The file uses only the site-wide `*` rule and has no comments, because the documented format shows none.
+[`public/_headers`](public/_headers), copied to `dist/_headers`, holds the response headers; Statichost ignores `vercel.json`. It sends `X-Robots-Tag: noindex` on `/exercises/*`, and security headers with every response: no framing by other sites, a strict referrer policy, no access to device features, and a Content-Security-Policy. The policy lists every outside origin the site loads from (Glyphex analytics, Google Fonts files and the exercise-video CDN). A new third-party script, font, image or video host must be added there, or browsers will block it. The file uses only the site-wide `*` rule and has no comments, because the documented format shows none.
 
 ## Marketing surfaces
 
