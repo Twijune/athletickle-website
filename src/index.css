@@ -103,6 +103,15 @@ body {
 .roadmap-block p { margin: 0; font-size: .8rem; }
 .roadmap-block .eyebrow { font-size: 9px; color: #9ea59f; }
 .active-block .block-number, .active-block .eyebrow, .block-mark { color: #e58d59; }
+.strength-example .preview-heading { max-width: none; }
+.strength-example .block-number { color: #a6a8a6; }
+.strength-example .active-block .block-number { color: #ffa473; }
+.strength-example .roadmap-block p, .strength-example .small-note { margin-bottom: 0; }
+.strength-example .roadmap-block { padding: 14px 0; gap: 14px; }
+.strength-example .roadmap-block h3 { overflow-wrap: anywhere; }
+.goal-choices { display: flex; padding-bottom: 18px; gap: 8px; }
+.goal-choices button { flex: 1; border: 1px solid #ffffff50; min-height: 44px; cursor: pointer; color: #fff; font: 700 1rem 'DM Sans', sans-serif; background: transparent; }
+.goal-choices button[aria-pressed=true] { background: #ffa473; color: #121413; border-color: #ffa473; }
 .block-mark { margin-left: auto; font-size: 28px; }
 .edition-grid, .founder-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .edition-card { border: 1px solid #ffffff25; padding: 32px; display: flex; flex-direction: column; background: #111210; }

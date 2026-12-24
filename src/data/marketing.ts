@@ -28,7 +28,7 @@ export const editions = {
   strength: {
     name: 'Athletickle Strength', code: 'STR',
     title: 'Give your strength training a direction.',
-    description: 'Structured training for strength and muscle mass. Choose your emphasis, your weekly frequency and your experience. See your roadmap before starting the first four-week block.',
+    description: 'Choose muscle, strength or both. Tell Athletickle how often you lift and see where your next 12 or 24 weeks are headed. Start with four weeks of workouts, including a planned lighter week.',
     short: 'Structured gym training for strength and muscle mass, with a two-day option.',
     features: [
       ['Two days can be the plan', 'Minimal effective dose builds two full-body sessions a week with a reduced volume budget. Progression and deloads remain part of the plan.'],
@@ -37,6 +37,7 @@ export const editions = {
     ],
     details: ['207 non-impact movements in the exercise pool, before experience and program filters.', 'Eligible plans include heavy sets followed by back-off volume on the same lift.', 'Beginner free-weight mode emphasizes fundamental lifts.', 'Ring and Olympic-lift options reflect your access and experience.'],
     faq: [
+      ['How does the plan change over time?', 'Athletickle Strength draws from eight block types. Some vary the emphasis from session to session or week to week. Your experience and training options affect which types can appear. A block type can repeat.'],
       ['Do I have to log every set?', 'No. Your generated four-week block is ready to follow without logs. Logging adds progression cues; an unlogged session is not treated as a failed workout.'],
       ['Is the two-day option a temporary switch?', 'Choose it when creating a program. The mode stays with that program as later blocks unlock; it is not a mid-program weekly toggle.'],
       ['Does the app rewrite my next session automatically?', 'No. Logged performance provides progression cues. Feedback at the end of a block informs the next block; the existing block is not continually rewritten.'],
