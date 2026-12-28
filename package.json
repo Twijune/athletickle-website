@@ -20,7 +20,7 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "js-yaml": "^5.5.0",
-    "motion": "^12.42.2",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
